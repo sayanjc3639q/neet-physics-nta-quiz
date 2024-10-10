@@ -25,3 +25,19 @@
   gap: 10px;
   font-size: 13px;
 }
+
+.btn {
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn.small { padding: 5px 10px; font-size: 12px; background: #fff; color: var(--nta-blue); }
+.btn.primary { background-color: var(--nta-header); color: #fff; }
+.btn.green { background-color: var(--answered); color: #fff; }
+.btn.purple { background-color: var(--review); color: #fff; }
+.btn.amber { background-color: #d97706; color: #fff; }
+.btn.outline { background-color: #fff; color: var(--text); border-color: var(--border); }
