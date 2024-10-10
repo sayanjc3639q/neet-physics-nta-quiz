@@ -41,3 +41,31 @@
 .btn.purple { background-color: var(--review); color: #fff; }
 .btn.amber { background-color: #d97706; color: #fff; }
 .btn.outline { background-color: #fff; color: var(--text); border-color: var(--border); }
+
+.auth-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 26px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.auth-card h1 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
