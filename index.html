@@ -4,12 +4,135 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEET Physics CBT - NTA Practice Portal</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nta.css">
 </head>
 <body>
   <header class="nta-topbar">
-    <div class="nta-title">NEET Physics Practice Test (NTA CBT Interface)</div>
-    <div id="userBadge" class="user-badge">Guest</div>
+    <div class="nta-brand">
+      <strong>NEET Physics CBT</strong>
+      <span>NTA Practice Interface</span>
+    </div>
+    <div class="nta-user-info">
+      <span id="userBadge">Not Logged In</span>
+      <button id="logoutBtn" class="btn small hidden">Logout</button>
+    </div>
   </header>
-  <main id="appRoot"></main>
+
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen" class="auth-wrap">
+    <div class="auth-card">
+      <h1>Candidate / Teacher Login</h1>
+      <p class="muted">Login using ID and Password stored in Firebase (or demo mode).</p>
+      <form id="loginForm" class="auth-form">
+        <label>User ID</label>
+        <input type="text" id="loginId" placeholder="e.g. student1 or sir" required>
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" required>
+        <button type="submit" class="btn primary">Login</button>
+      </form>
+      <p id="loginError" class="error-text"></p>
+      <div class="demo-creds">
+        <strong>Demo Credentials:</strong><br>
+        Student: <code>student1</code> / <code>neet2024</code><br>
+        Teacher (Sir): <code>sir</code> / <code>physics123</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- NTA EXAM SCREEN -->
+  <section id="examScreen" class="exam-wrap hidden">
+    <div class="exam-subbar">
+      <div>Subject: <strong>Physics (NEET UG)</strong> | Marking: <strong>+4 / -1</strong></div>
+      <div class="timer-box">Time Left: <strong id="examTimer">45:00</strong></div>
+    </div>
+
+    <div class="nta-grid">
+      <div class="question-pane">
+        <div class="q-head">
+          <span id="qNumberLabel">Question No. 1</span>
+          <span id="qTopicLabel" class="topic-chip">Mechanics</span>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="qOptions" class="q-options"></div>
+        <div class="nta-actions">
+          <button id="saveNextBtn" class="btn green">Save &amp; Next</button>
+          <button id="saveReviewBtn" class="btn purple">Save &amp; Mark for Review</button>
+          <button id="clearRespBtn" class="btn outline">Clear Response</button>
+          <button id="reviewNextBtn" class="btn amber">Mark for Review &amp; Next</button>
+          <button id="submitExamBtn" class="btn primary right-push">Submit Test</button>
+        </div>
+      </div>
+
+      <aside class="palette-pane">
+        <div class="legend-grid">
+          <span><i class="dot d-ans"></i> Answered</span>
+          <span><i class="dot d-notans"></i> Not Answered</span>
+          <span><i class="dot d-notvis"></i> Not Visited</span>
+          <span><i class="dot d-rev"></i> Marked for Review</span>
+          <span><i class="dot d-ansrev"></i> Ans &amp; Marked</span>
+        </div>
+        <h4>Question Palette</h4>
+        <div id="paletteGrid" class="palette-grid"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="resultScreen" class="result-wrap hidden">
+    <div class="result-card">
+      <h2>NEET Physics Scorecard</h2>
+      <div id="scoreSummary" class="score-summary"></div>
+      <div class="result-actions">
+        <button id="retryExamBtn" class="btn primary">Retake Test</button>
+      </div>
+      <h3>Detailed Answer Review</h3>
+      <div id="reviewList" class="review-list"></div>
+    </div>
+  </section>
+
+  <!-- TEACHER (SIR) DASHBOARD -->
+  <section id="teacherScreen" class="teacher-wrap hidden">
+    <div class="teacher-grid">
+      <div class="panel-card">
+        <h2>Add New Physics Question</h2>
+        <form id="addQuestionForm" class="auth-form">
+          <input type="text" id="newTopic" placeholder="Chapter / Topic (e.g. Electrostatics)" required>
+          <textarea id="newQText" rows="3" placeholder="Enter question statement..." required></textarea>
+          <input type="text" id="optA" placeholder="Option A" required>
+          <input type="text" id="optB" placeholder="Option B" required>
+          <input type="text" id="optC" placeholder="Option C" required>
+          <input type="text" id="optD" placeholder="Option D" required>
+          <select id="correctOpt">
+            <option value="0">Correct: Option A</option>
+            <option value="1">Correct: Option B</option>
+            <option value="2">Correct: Option C</option>
+            <option value="3">Correct: Option D</option>
+          </select>
+          <input type="text" id="newExplanation" placeholder="Short solution / formula hint" required>
+          <button type="submit" class="btn primary">Save Question</button>
+        </form>
+        <p id="teacherMsg" class="success-text"></p>
+      </div>
+
+      <div class="panel-card">
+        <h2>Question Bank (<span id="bankCount">0</span>)</h2>
+        <div id="teacherBankList" class="bank-list"></div>
+        <h2 style="margin-top:22px;">Student Submissions</h2>
+        <div id="submissionsList" class="bank-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Firebase Compat SDKs (optional live BaaS) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/questions-data.js"></script>
+  <script src="js/db-service.js"></script>
+  <script src="js/nta-exam.js"></script>
+  <script src="js/teacher.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
