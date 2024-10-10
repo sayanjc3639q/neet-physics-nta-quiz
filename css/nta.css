@@ -1,0 +1,27 @@
+.nta-topbar {
+  background-color: var(--nta-blue);
+  color: #ffffff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nta-brand strong {
+  font-size: 18px;
+  margin-right: 10px;
+}
+
+.nta-brand span {
+  font-size: 13px;
+  color: #bfdbfe;
+}
+
+.nta-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
