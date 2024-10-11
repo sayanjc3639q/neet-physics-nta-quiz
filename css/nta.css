@@ -69,3 +69,44 @@
   color: var(--muted);
   margin-bottom: 16px;
 }
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-form label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.auth-form input,
+.auth-form textarea,
+.auth-form select {
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.error-text {
+  color: var(--not-answered);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.success-text {
+  color: var(--answered);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.demo-creds {
+  margin-top: 16px;
+  padding: 10px;
+  background-color: #f8fafc;
+  border: 1px dashed var(--border);
+  font-size: 12px;
+  line-height: 1.6;
+}
