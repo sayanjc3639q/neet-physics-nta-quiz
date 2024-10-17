@@ -110,3 +110,26 @@
   font-size: 12px;
   line-height: 1.6;
 }
+
+.exam-subbar {
+  background-color: #e2e8f0;
+  padding: 8px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.timer-box {
+  background-color: #ffffff;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.nta-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  min-height: calc(100vh - 90px);
+}
