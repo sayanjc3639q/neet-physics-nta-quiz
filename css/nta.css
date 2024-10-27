@@ -234,3 +234,31 @@
 .d-notvis { background-color: var(--not-visited); border: 1px solid #94a3b8; }
 .d-rev { background-color: var(--review); }
 .d-ansrev { background-color: var(--review); box-shadow: inset 0 -4px 0 var(--answered); }
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pal-btn {
+  padding: 8px 0;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: var(--not-visited);
+}
+
+.pal-btn.current { outline: 2px solid #0f172a; }
+.pal-btn.answered { background-color: var(--answered); color: #fff; border-color: var(--answered); }
+.pal-btn.not-answered { background-color: var(--not-answered); color: #fff; border-color: var(--not-answered); }
+.pal-btn.review { background-color: var(--review); color: #fff; border-color: var(--review); }
+.pal-btn.ans-review {
+  background-color: var(--review);
+  color: #fff;
+  border-color: var(--review);
+  box-shadow: inset 0 -4px 0 var(--answered);
+}
