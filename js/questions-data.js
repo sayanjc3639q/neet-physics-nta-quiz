@@ -1,0 +1,18 @@
+const DEFAULT_PHYSICS_QUESTIONS = [
+  {
+    id: "q1",
+    topic: "Kinematics",
+    question: "A particle starts from rest with uniform acceleration 2 m/s^2. What is the distance covered in the 5th second?",
+    options: ["9 m", "10 m", "25 m", "18 m"],
+    answer: 0,
+    explanation: "S_n = u + a/2 * (2n - 1) = 0 + 1 * (10 - 1) = 9 m."
+  },
+  {
+    id: "q2",
+    topic: "Laws of Motion",
+    question: "A force of 20 N acts on a 4 kg block initially at rest. What is its momentum after 3 seconds?",
+    options: ["15 kg m/s", "60 kg m/s", "80 kg m/s", "20 kg m/s"],
+    answer: 1,
+    explanation: "Impulse = F * t = change in momentum = 20 * 3 = 60 kg m/s."
+  }
+];
