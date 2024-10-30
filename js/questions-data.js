@@ -14,5 +14,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     options: ["15 kg m/s", "60 kg m/s", "80 kg m/s", "20 kg m/s"],
     answer: 1,
     explanation: "Impulse = F * t = change in momentum = 20 * 3 = 60 kg m/s."
+  },
+  {
+    "id": "q3",
+    "topic": "Work, Energy & Power",
+    "question": "If the kinetic energy of a body is increased by 300%, by what percentage does its linear momentum increase?",
+    "options": [
+      "100%",
+      "150%",
+      "200%",
+      "300%"
+    ],
+    "answer": 0,
+    "explanation": "p = sqrt(2mK). K becomes 4K, so p becomes 2p (100% increase)."
   }
 ];
