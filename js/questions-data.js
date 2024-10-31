@@ -27,5 +27,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 0,
     "explanation": "p = sqrt(2mK). K becomes 4K, so p becomes 2p (100% increase)."
+  },
+  {
+    "id": "q4",
+    "topic": "Gravitation",
+    "question": "What is the escape velocity from the surface of Earth (approx)?",
+    "options": [
+      "7.9 km/s",
+      "11.2 km/s",
+      "9.8 km/s",
+      "15.0 km/s"
+    ],
+    "answer": 1,
+    "explanation": "v_e = sqrt(2gR) = 11.2 km/s."
   }
 ];
