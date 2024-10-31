@@ -40,5 +40,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 1,
     "explanation": "v_e = sqrt(2gR) = 11.2 km/s."
+  },
+  {
+    "id": "q5",
+    "topic": "Electrostatics",
+    "question": "Two point charges +4 uC and +1 uC are separated by 3 m. Where is the null point from +4 uC?",
+    "options": [
+      "1 m",
+      "1.5 m",
+      "2 m",
+      "2.5 m"
+    ],
+    "answer": 2,
+    "explanation": "4 / x^2 = 1 / (3 - x)^2 => 2/x = 1/(3 - x) => x = 2 m."
   }
 ];
