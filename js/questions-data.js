@@ -66,5 +66,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 0,
     "explanation": "U = 0.5 * C * V^2 = 0.5 * 4e-6 * 10000 = 0.02 J."
+  },
+  {
+    "id": "q7",
+    "topic": "Current Electricity",
+    "question": "Three 6 ohm resistors are connected in parallel. What is the equivalent resistance?",
+    "options": [
+      "18 ohm",
+      "6 ohm",
+      "3 ohm",
+      "2 ohm"
+    ],
+    "answer": 3,
+    "explanation": "R_eq = R / n = 6 / 3 = 2 ohm."
   }
 ];
