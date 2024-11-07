@@ -53,5 +53,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "4 / x^2 = 1 / (3 - x)^2 => 2/x = 1/(3 - x) => x = 2 m."
+  },
+  {
+    "id": "q6",
+    "topic": "Capacitance",
+    "question": "A 4 uF capacitor is charged to 100 V. What is the energy stored in it?",
+    "options": [
+      "0.02 J",
+      "0.04 J",
+      "0.2 J",
+      "2.0 J"
+    ],
+    "answer": 0,
+    "explanation": "U = 0.5 * C * V^2 = 0.5 * 4e-6 * 10000 = 0.02 J."
   }
 ];
