@@ -79,5 +79,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 3,
     "explanation": "R_eq = R / n = 6 / 3 = 2 ohm."
+  },
+  {
+    "id": "q8",
+    "topic": "Moving Charges & Magnetism",
+    "question": "A proton enters a uniform magnetic field perpendicular to its velocity. Its path is:",
+    "options": [
+      "Parabolic",
+      "Circular",
+      "Straight line",
+      "Hyperbolic"
+    ],
+    "answer": 1,
+    "explanation": "Magnetic Lorentz force acts perpendicular to velocity, producing uniform circular motion."
   }
 ];
