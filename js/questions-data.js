@@ -92,5 +92,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 1,
     "explanation": "Magnetic Lorentz force acts perpendicular to velocity, producing uniform circular motion."
+  },
+  {
+    "id": "q9",
+    "topic": "Ray Optics",
+    "question": "An object is placed at 2f in front of a convex lens of focal length f. The image is formed at:",
+    "options": [
+      "f",
+      "2f",
+      "Infinity",
+      "f/2"
+    ],
+    "answer": 1,
+    "explanation": "For u = -2f, 1/v = 1/f - 1/(2f) = 1/(2f), so v = +2f."
   }
 ];
