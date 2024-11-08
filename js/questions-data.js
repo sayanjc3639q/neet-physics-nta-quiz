@@ -105,5 +105,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 1,
     "explanation": "For u = -2f, 1/v = 1/f - 1/(2f) = 1/(2f), so v = +2f."
+  },
+  {
+    "id": "q10",
+    "topic": "Dual Nature & Photoelectric Effect",
+    "question": "The stopping potential in a photoelectric experiment depends on:",
+    "options": [
+      "Intensity of light",
+      "Frequency of incident light",
+      "Area of emitter",
+      "Distance of source"
+    ],
+    "answer": 1,
+    "explanation": "By Einstein's equation, eV_0 = h*nu - phi_0, which depends on frequency."
   }
 ];
