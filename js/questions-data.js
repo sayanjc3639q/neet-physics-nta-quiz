@@ -118,5 +118,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 1,
     "explanation": "By Einstein's equation, eV_0 = h*nu - phi_0, which depends on frequency."
+  },
+  {
+    "id": "q11",
+    "topic": "Semiconductors",
+    "question": "Which logic gate gives a LOW (0) output only when both inputs are HIGH (1)?",
+    "options": [
+      "AND",
+      "OR",
+      "NAND",
+      "NOR"
+    ],
+    "answer": 2,
+    "explanation": "NAND is NOT(A AND B), so output is 0 only when A = 1 and B = 1."
   }
 ];
