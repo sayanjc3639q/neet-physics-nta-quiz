@@ -7,3 +7,17 @@ const DEFAULT_USERS = {
   student2: { id: "student2", pass: "neet2024", role: "student", name: "Diya Sen" },
   sir: { id: "sir", pass: "physics123", role: "teacher", name: "Physics Sir" }
 };
+
+function ensureLocalSeed() {
+  if (!localStorage.getItem(LOCAL_USERS_KEY)) {
+    localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(DEFAULT_USERS));
+  }
+  if (!localStorage.getItem(LOCAL_QS_KEY)) {
+    localStorage.setItem(LOCAL_QS_KEY, JSON.stringify(DEFAULT_PHYSICS_QUESTIONS));
+  }
+  if (!localStorage.getItem(LOCAL_SUBS_KEY)) {
+    localStorage.setItem(LOCAL_SUBS_KEY, "[]");
+  }
+}
+
+ensureLocalSeed();
