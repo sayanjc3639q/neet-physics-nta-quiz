@@ -21,3 +21,21 @@ function ensureLocalSeed() {
 }
 
 ensureLocalSeed();
+
+async function verifyUserLogin(userId, password) {
+  if (rtdb) {
+    const snap = await rtdb.ref("users/" + userId).once("value");
+    const user = snap.val();
+    if (user && user.pass === password) {
+      return user;
+    }
+    return null;
+  }
+
+  const users = JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "{}");
+  const found = users[userId];
+  if (found && found.pass === password) {
+    return found;
+  }
+  return null;
+}
