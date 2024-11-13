@@ -39,3 +39,17 @@ async function verifyUserLogin(userId, password) {
   }
   return null;
 }
+
+async function fetchQuestions() {
+  if (rtdb) {
+    const snap = await rtdb.ref("questions").once("value");
+    const val = snap.val();
+    if (val) {
+      return Object.keys(val).map(function (k) {
+        return Object.assign({ id: k }, val[k]);
+      });
+    }
+    return DEFAULT_PHYSICS_QUESTIONS.slice();
+  }
+  return JSON.parse(localStorage.getItem(LOCAL_QS_KEY) || "[]");
+}
