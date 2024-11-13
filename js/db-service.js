@@ -86,3 +86,13 @@ async function saveSubmission(sub) {
   list.unshift(sub);
   localStorage.setItem(LOCAL_SUBS_KEY, JSON.stringify(list));
 }
+
+async function fetchSubmissions() {
+  if (rtdb) {
+    const snap = await rtdb.ref("submissions").once("value");
+    const val = snap.val();
+    if (!val) return [];
+    return Object.values(val).reverse();
+  }
+  return JSON.parse(localStorage.getItem(LOCAL_SUBS_KEY) || "[]");
+}
