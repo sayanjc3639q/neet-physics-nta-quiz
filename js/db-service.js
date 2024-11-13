@@ -66,3 +66,13 @@ async function addQuestionToDb(qObj) {
   localStorage.setItem(LOCAL_QS_KEY, JSON.stringify(list));
   return id;
 }
+
+async function deleteQuestionFromDb(qId) {
+  if (rtdb) {
+    await rtdb.ref("questions/" + qId).remove();
+    return;
+  }
+  const list = JSON.parse(localStorage.getItem(LOCAL_QS_KEY) || "[]");
+  const filtered = list.filter(function (q) { return q.id !== qId; });
+  localStorage.setItem(LOCAL_QS_KEY, JSON.stringify(filtered));
+}
