@@ -53,3 +53,16 @@ async function fetchQuestions() {
   }
   return JSON.parse(localStorage.getItem(LOCAL_QS_KEY) || "[]");
 }
+
+async function addQuestionToDb(qObj) {
+  if (rtdb) {
+    const ref = rtdb.ref("questions").push();
+    await ref.set(qObj);
+    return ref.key;
+  }
+  const list = JSON.parse(localStorage.getItem(LOCAL_QS_KEY) || "[]");
+  const id = "q_" + Date.now();
+  list.push(Object.assign({ id: id }, qObj));
+  localStorage.setItem(LOCAL_QS_KEY, JSON.stringify(list));
+  return id;
+}
