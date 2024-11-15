@@ -166,3 +166,36 @@ document.getElementById("submitExamBtn").addEventListener("click", function () {
     submitExam();
   }
 });
+
+function renderResultsScreen(score, maxScore, correct, wrong, unattempted) {
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  document.getElementById("scoreSummary").innerHTML =
+    '<div class="score-box"><div class="muted">Total Score</div><strong>' + score + " / " + maxScore + "</strong></div>" +
+    '<div class="score-box"><div class="muted">Correct (+4)</div><strong style="color:#16a34a;">' + correct + "</strong></div>" +
+    '<div class="score-box"><div class="muted">Wrong (-1)</div><strong style="color:#dc2626;">' + wrong + "</strong></div>" +
+    '<div class="score-box"><div class="muted">Unattempted</div><strong>' + unattempted + "</strong></div>";
+
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  examQuestions.forEach(function (q, i) {
+    const sel = examState[i].selected;
+    const div = document.createElement("div");
+    div.className = "review-item";
+    div.innerHTML =
+      "<strong>Q" + (i + 1) + ". " + q.question + "</strong>" +
+      "<p>Your Answer: " + (sel === null ? "Not Attempted" : letters[sel] + ". " + q.options[sel]) + "</p>" +
+      "<p>Correct Answer: <strong>" + letters[q.answer] + ". " + q.options[q.answer] + "</strong></p>" +
+      '<p class="muted" style="margin:4px 0 0;">Logic: ' + (q.explanation || "") + "</p>";
+    reviewList.appendChild(div);
+  });
+}
+
+document.getElementById("retryExamBtn").addEventListener("click", function () {
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  startNtaExam(currentStudent);
+});
