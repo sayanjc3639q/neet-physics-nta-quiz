@@ -116,3 +116,11 @@ document.getElementById("saveReviewBtn").addEventListener("click", function () {
   examState[currentQIdx].status = sel !== null ? "ans-review" : "review";
   renderPalette();
 });
+
+document.getElementById("clearRespBtn").addEventListener("click", function () {
+  examState[currentQIdx].selected = null;
+  examState[currentQIdx].status = "not-answered";
+  const radios = qOptions.querySelectorAll('input[name="ntaOption"]');
+  radios.forEach(function (r) { r.checked = false; });
+  renderPalette();
+});
