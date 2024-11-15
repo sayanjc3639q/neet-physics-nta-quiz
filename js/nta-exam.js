@@ -102,3 +102,10 @@ function goNextQuestion() {
   const next = (currentQIdx + 1) % examQuestions.length;
   loadQuestion(next);
 }
+
+document.getElementById("saveNextBtn").addEventListener("click", function () {
+  const sel = getSelectedOption();
+  examState[currentQIdx].selected = sel;
+  examState[currentQIdx].status = sel !== null ? "answered" : "not-answered";
+  goNextQuestion();
+});
