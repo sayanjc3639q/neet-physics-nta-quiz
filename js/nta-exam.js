@@ -73,3 +73,22 @@ function loadQuestion(idx) {
 
   renderPalette();
 }
+
+function renderPalette() {
+  paletteGrid.innerHTML = "";
+  examState.forEach(function (st, idx) {
+    const btn = document.createElement("button");
+    btn.className = "pal-btn";
+    btn.innerText = idx + 1;
+    if (idx === currentQIdx) btn.classList.add("current");
+    if (st.status === "answered") btn.classList.add("answered");
+    else if (st.status === "not-answered") btn.classList.add("not-answered");
+    else if (st.status === "review") btn.classList.add("review");
+    else if (st.status === "ans-review") btn.classList.add("ans-review");
+
+    btn.addEventListener("click", function () {
+      loadQuestion(idx);
+    });
+    paletteGrid.appendChild(btn);
+  });
+}
