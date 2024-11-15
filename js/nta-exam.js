@@ -124,3 +124,10 @@ document.getElementById("clearRespBtn").addEventListener("click", function () {
   radios.forEach(function (r) { r.checked = false; });
   renderPalette();
 });
+
+document.getElementById("reviewNextBtn").addEventListener("click", function () {
+  const sel = getSelectedOption();
+  examState[currentQIdx].selected = sel;
+  examState[currentQIdx].status = sel !== null ? "ans-review" : "review";
+  goNextQuestion();
+});
