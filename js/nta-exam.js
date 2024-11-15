@@ -109,3 +109,10 @@ document.getElementById("saveNextBtn").addEventListener("click", function () {
   examState[currentQIdx].status = sel !== null ? "answered" : "not-answered";
   goNextQuestion();
 });
+
+document.getElementById("saveReviewBtn").addEventListener("click", function () {
+  const sel = getSelectedOption();
+  examState[currentQIdx].selected = sel;
+  examState[currentQIdx].status = sel !== null ? "ans-review" : "review";
+  renderPalette();
+});
