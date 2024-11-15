@@ -92,3 +92,13 @@ function renderPalette() {
     paletteGrid.appendChild(btn);
   });
 }
+
+function getSelectedOption() {
+  const checked = qOptions.querySelector('input[name="ntaOption"]:checked');
+  return checked ? parseInt(checked.value, 10) : null;
+}
+
+function goNextQuestion() {
+  const next = (currentQIdx + 1) % examQuestions.length;
+  loadQuestion(next);
+}
