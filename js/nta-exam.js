@@ -42,3 +42,34 @@ function updateTimerText() {
   const s = examSecondsLeft % 60;
   examTimerEl.innerText = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
 }
+
+function loadQuestion(idx) {
+  currentQIdx = idx;
+  if (examState[idx].status === "not-visited") {
+    examState[idx].status = "not-answered";
+  }
+
+  const q = examQuestions[idx];
+  qNumberLabel.innerText = "Question No. " + (idx + 1);
+  qTopicLabel.innerText = q.topic || "Physics";
+  qText.innerText = q.question;
+  qOptions.innerHTML = "";
+
+  const letters = ["A", "B", "C", "D"];
+  q.options.forEach(function (optText, i) {
+    const label = document.createElement("label");
+    label.className = "q-opt";
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "ntaOption";
+    radio.value = String(i);
+    if (examState[idx].selected === i) {
+      radio.checked = true;
+    }
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode("(" + letters[i] + ") " + optText));
+    qOptions.appendChild(label);
+  });
+
+  renderPalette();
+}
