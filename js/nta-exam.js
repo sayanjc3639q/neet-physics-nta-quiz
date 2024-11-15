@@ -131,3 +131,38 @@ document.getElementById("reviewNextBtn").addEventListener("click", function () {
   examState[currentQIdx].status = sel !== null ? "ans-review" : "review";
   goNextQuestion();
 });
+
+async function submitExam() {
+  clearInterval(examTimerId);
+  let correct = 0;
+  let wrong = 0;
+  let unattempted = 0;
+
+  examQuestions.forEach(function (q, i) {
+    const sel = examState[i].selected;
+    if (sel === null) unattempted++;
+    else if (sel === q.answer) correct++;
+    else wrong++;
+  });
+
+  const totalScore = correct * 4 - wrong;
+  const maxScore = examQuestions.length * 4;
+
+  await saveSubmission({
+    studentId: currentStudent ? currentStudent.id : "guest",
+    studentName: currentStudent ? currentStudent.name : "Guest",
+    score: totalScore,
+    maxScore: maxScore,
+    correct: correct,
+    wrong: wrong,
+    date: new Date().toLocaleString()
+  });
+
+  renderResultsScreen(totalScore, maxScore, correct, wrong, unattempted);
+}
+
+document.getElementById("submitExamBtn").addEventListener("click", function () {
+  if (confirm("Submit the Physics test now?")) {
+    submitExam();
+  }
+});
