@@ -23,3 +23,22 @@ async function startNtaExam(user) {
   startExamTimer();
   loadQuestion(0);
 }
+
+function startExamTimer() {
+  clearInterval(examTimerId);
+  updateTimerText();
+  examTimerId = setInterval(function () {
+    examSecondsLeft--;
+    updateTimerText();
+    if (examSecondsLeft <= 0) {
+      clearInterval(examTimerId);
+      submitExam();
+    }
+  }, 1000);
+}
+
+function updateTimerText() {
+  const m = Math.floor(examSecondsLeft / 60);
+  const s = examSecondsLeft % 60;
+  examTimerEl.innerText = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+}
