@@ -42,3 +42,24 @@ async function loadTeacherDashboard() {
     });
   }
 }
+
+addQuestionForm.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const qObj = {
+    topic: document.getElementById("newTopic").value.trim(),
+    question: document.getElementById("newQText").value.trim(),
+    options: [
+      document.getElementById("optA").value.trim(),
+      document.getElementById("optB").value.trim(),
+      document.getElementById("optC").value.trim(),
+      document.getElementById("optD").value.trim()
+    ],
+    answer: parseInt(document.getElementById("correctOpt").value, 10),
+    explanation: document.getElementById("newExplanation").value.trim()
+  };
+
+  await addQuestionToDb(qObj);
+  addQuestionForm.reset();
+  teacherMsg.innerText = "Question added successfully!";
+  loadTeacherDashboard();
+});
