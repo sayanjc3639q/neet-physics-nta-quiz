@@ -131,5 +131,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "NAND is NOT(A AND B), so output is 0 only when A = 1 and B = 1."
+  },
+  {
+    "id": "q12",
+    "topic": "Thermodynamics",
+    "question": "In an isothermal expansion of an ideal gas, which quantity remains constant?",
+    "options": [
+      "Pressure",
+      "Volume",
+      "Internal Energy",
+      "Entropy"
+    ],
+    "answer": 2,
+    "explanation": "For an ideal gas, internal energy U depends only on temperature T."
   }
 ];
