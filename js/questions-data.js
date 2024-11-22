@@ -144,5 +144,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "For an ideal gas, internal energy U depends only on temperature T."
+  },
+  {
+    "id": "q13",
+    "topic": "Oscillations (SHM)",
+    "question": "The time period of a simple pendulum of length L on Earth is T. If length becomes 4L, new time period is:",
+    "options": [
+      "T/2",
+      "T",
+      "2T",
+      "4T"
+    ],
+    "answer": 2,
+    "explanation": "T = 2*pi*sqrt(L/g), so T is proportional to sqrt(L)."
   }
 ];
