@@ -157,5 +157,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "T = 2*pi*sqrt(L/g), so T is proportional to sqrt(L)."
+  },
+  {
+    "id": "q14",
+    "topic": "Waves",
+    "question": "Sound waves in air are:",
+    "options": [
+      "Transverse",
+      "Longitudinal",
+      "Electromagnetic",
+      "Polarized"
+    ],
+    "answer": 1,
+    "explanation": "Sound propagates in air via compressions and rarefactions (longitudinal)."
   }
 ];
