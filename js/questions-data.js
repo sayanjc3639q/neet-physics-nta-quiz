@@ -170,5 +170,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 1,
     "explanation": "Sound propagates in air via compressions and rarefactions (longitudinal)."
+  },
+  {
+    "id": "q15",
+    "topic": "Electromagnetic Induction",
+    "question": "Lenz's law is a direct consequence of the law of conservation of:",
+    "options": [
+      "Charge",
+      "Momentum",
+      "Energy",
+      "Mass"
+    ],
+    "answer": 2,
+    "explanation": "Opposing flux change requires mechanical work, which converts into electrical energy."
   }
 ];
