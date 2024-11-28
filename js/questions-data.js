@@ -183,5 +183,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "Opposing flux change requires mechanical work, which converts into electrical energy."
+  },
+  {
+    "id": "q16",
+    "topic": "Alternating Current",
+    "question": "At resonance in a series LCR circuit, the power factor is:",
+    "options": [
+      "0",
+      "0.5",
+      "0.707",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "At resonance X_L = X_C, so Z = R and cos(phi) = R/Z = 1."
   }
 ];
