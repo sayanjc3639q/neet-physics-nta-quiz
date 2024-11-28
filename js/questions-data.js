@@ -196,5 +196,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 3,
     "explanation": "At resonance X_L = X_C, so Z = R and cos(phi) = R/Z = 1."
+  },
+  {
+    "id": "q17",
+    "topic": "Electromagnetic Waves",
+    "question": "Which electromagnetic wave has the shortest wavelength?",
+    "options": [
+      "X-rays",
+      "Ultraviolet",
+      "Gamma rays",
+      "Microwaves"
+    ],
+    "answer": 2,
+    "explanation": "Gamma rays have the highest frequency and shortest wavelength in the EM spectrum."
   }
 ];
