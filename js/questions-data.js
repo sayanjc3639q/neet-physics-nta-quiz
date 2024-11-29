@@ -209,5 +209,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "Gamma rays have the highest frequency and shortest wavelength in the EM spectrum."
+  },
+  {
+    "id": "q18",
+    "topic": "Atoms",
+    "question": "According to Bohr's model, the radius of the nth orbit of hydrogen is proportional to:",
+    "options": [
+      "n",
+      "n^2",
+      "1/n",
+      "1/n^2"
+    ],
+    "answer": 1,
+    "explanation": "r_n = 0.529 * n^2 / Z Angstrom."
   }
 ];
