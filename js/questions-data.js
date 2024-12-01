@@ -235,5 +235,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "30 hours = 3 half-lives; remaining fraction = (1/2)^3 = 1/8."
+  },
+  {
+    "id": "q20",
+    "topic": "Rotational Motion",
+    "question": "What is the moment of inertia of a solid sphere of mass M and radius R about its diameter?",
+    "options": [
+      "(1/2)MR^2",
+      "(2/5)MR^2",
+      "(2/3)MR^2",
+      "MR^2"
+    ],
+    "answer": 1,
+    "explanation": "Standard moment of inertia of a solid sphere about a diameter is (2/5)MR^2."
   }
 ];
