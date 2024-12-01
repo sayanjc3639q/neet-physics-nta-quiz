@@ -222,5 +222,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 1,
     "explanation": "r_n = 0.529 * n^2 / Z Angstrom."
+  },
+  {
+    "id": "q19",
+    "topic": "Nuclei",
+    "question": "If the half-life of a radioactive sample is 10 hours, what fraction remains after 30 hours?",
+    "options": [
+      "1/2",
+      "1/4",
+      "1/8",
+      "1/16"
+    ],
+    "answer": 2,
+    "explanation": "30 hours = 3 half-lives; remaining fraction = (1/2)^3 = 1/8."
   }
 ];
