@@ -248,5 +248,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 1,
     "explanation": "Standard moment of inertia of a solid sphere about a diameter is (2/5)MR^2."
+  },
+  {
+    "id": "q21",
+    "topic": "Properties of Fluids",
+    "question": "Bernoulli's theorem is based on the conservation of:",
+    "options": [
+      "Mass",
+      "Angular momentum",
+      "Energy",
+      "Charge"
+    ],
+    "answer": 2,
+    "explanation": "Bernoulli's equation expresses conservation of mechanical energy per unit volume."
   }
 ];
