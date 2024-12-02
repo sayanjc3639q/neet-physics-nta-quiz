@@ -261,5 +261,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "Bernoulli's equation expresses conservation of mechanical energy per unit volume."
+  },
+  {
+    "id": "q22",
+    "topic": "Units & Dimensions",
+    "question": "What is the dimensional formula of Planck's constant h?",
+    "options": [
+      "[M L^2 T^-1]",
+      "[M L^2 T^-2]",
+      "[M L T^-1]",
+      "[M L^2 T^-3]"
+    ],
+    "answer": 0,
+    "explanation": "h = E / nu => [M L^2 T^-2] / [T^-1] = [M L^2 T^-1]."
   }
 ];
