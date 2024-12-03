@@ -287,5 +287,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 1,
     "explanation": "Fringe width beta = lambda * D / d; halving d doubles beta."
+  },
+  {
+    "id": "q24",
+    "topic": "Thermal Properties",
+    "question": "The relation between coefficient of linear (alpha) and volume (gamma) expansion is:",
+    "options": [
+      "gamma = alpha",
+      "gamma = 2*alpha",
+      "gamma = 3*alpha",
+      "alpha = 3*gamma"
+    ],
+    "answer": 2,
+    "explanation": "For an isotropic solid, volume expansion gamma = 3 * alpha."
   }
 ];
