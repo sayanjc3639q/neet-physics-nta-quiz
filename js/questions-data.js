@@ -274,5 +274,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 0,
     "explanation": "h = E / nu => [M L^2 T^-2] / [T^-1] = [M L^2 T^-1]."
+  },
+  {
+    "id": "q23",
+    "topic": "Wave Optics",
+    "question": "In Young's double slit experiment, if slit separation is halved, the fringe width:",
+    "options": [
+      "Halves",
+      "Doubles",
+      "Remains same",
+      "Becomes four times"
+    ],
+    "answer": 1,
+    "explanation": "Fringe width beta = lambda * D / d; halving d doubles beta."
   }
 ];
