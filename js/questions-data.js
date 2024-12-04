@@ -300,5 +300,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "For an isotropic solid, volume expansion gamma = 3 * alpha."
+  },
+  {
+    "id": "q25",
+    "topic": "Mechanical Properties of Solids",
+    "question": "The SI unit of Young's modulus of elasticity is:",
+    "options": [
+      "N",
+      "N/m",
+      "N/m^2",
+      "J/m^2"
+    ],
+    "answer": 2,
+    "explanation": "Y = Stress / Strain; since strain is dimensionless, unit is N/m^2 (Pascal)."
   }
 ];
