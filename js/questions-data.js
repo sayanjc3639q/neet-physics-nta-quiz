@@ -313,5 +313,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 2,
     "explanation": "Y = Stress / Strain; since strain is dimensionless, unit is N/m^2 (Pascal)."
+  },
+  {
+    "id": "q26",
+    "topic": "Circular Motion",
+    "question": "A car moves on a flat circular track of radius r with speed v. Minimum coefficient of friction required is:",
+    "options": [
+      "v^2 / (rg)",
+      "rg / v^2",
+      "v / (rg)",
+      "v^2 * r / g"
+    ],
+    "answer": 0,
+    "explanation": "Centripetal force mv^2/r <= mu*mg => mu >= v^2/(rg)."
   }
 ];
