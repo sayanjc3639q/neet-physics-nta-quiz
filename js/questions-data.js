@@ -339,5 +339,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 1,
     "explanation": "A step-up transformer increases AC voltage while decreasing current proportionally."
+  },
+  {
+    "id": "q28",
+    "topic": "Waves",
+    "question": "When a sound source moves towards a stationary observer, the apparent frequency:",
+    "options": [
+      "Decreases",
+      "Increases",
+      "Remains unchanged",
+      "Becomes zero"
+    ],
+    "answer": 1,
+    "explanation": "Wavefronts compress ahead of the moving source, increasing observed frequency."
   }
 ];
