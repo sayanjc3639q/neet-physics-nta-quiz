@@ -326,5 +326,18 @@ const DEFAULT_PHYSICS_QUESTIONS = [
     ],
     "answer": 0,
     "explanation": "Centripetal force mv^2/r <= mu*mg => mu >= v^2/(rg)."
+  },
+  {
+    "id": "q27",
+    "topic": "Alternating Current",
+    "question": "A step-up transformer increases:",
+    "options": [
+      "Current",
+      "Voltage",
+      "Power",
+      "Frequency"
+    ],
+    "answer": 1,
+    "explanation": "A step-up transformer increases AC voltage while decreasing current proportionally."
   }
 ];
