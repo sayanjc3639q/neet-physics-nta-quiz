@@ -41,6 +41,7 @@ function updateTimerText() {
   const m = Math.floor(examSecondsLeft / 60);
   const s = examSecondsLeft % 60;
   examTimerEl.innerText = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  if (typeof checkTimerWarning === 'function') checkTimerWarning();
 }
 
 function loadQuestion(idx) {
@@ -211,4 +212,12 @@ function updatePaletteCounts() {
     if (s.status === "not-answered") notAns++;
   });
   el.innerText = "Answered: " + ans + " | Review: " + rev + " | Left: " + (examState.length - ans);
+}
+
+function checkTimerWarning() {
+  if (examSecondsLeft <= 300) {
+    examTimerEl.style.color = "#dc2626";
+  } else {
+    examTimerEl.style.color = "#1e293b";
+  }
 }
