@@ -91,6 +91,7 @@ function renderPalette() {
     });
     paletteGrid.appendChild(btn);
   });
+  updatePaletteCounts();
 }
 
 function getSelectedOption() {
@@ -199,3 +200,15 @@ document.getElementById("retryExamBtn").addEventListener("click", function () {
   document.getElementById("examScreen").classList.remove("hidden");
   startNtaExam(currentStudent);
 });
+
+function updatePaletteCounts() {
+  const el = document.getElementById("paletteCounts");
+  if (!el) return;
+  let ans = 0, rev = 0, notAns = 0;
+  examState.forEach(function (s) {
+    if (s.status === "answered" || s.status === "ans-review") ans++;
+    if (s.status === "review" || s.status === "ans-review") rev++;
+    if (s.status === "not-answered") notAns++;
+  });
+  el.innerText = "Answered: " + ans + " | Review: " + rev + " | Left: " + (examState.length - ans);
+}
