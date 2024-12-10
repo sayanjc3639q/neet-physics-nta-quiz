@@ -221,3 +221,8 @@ function checkTimerWarning() {
     examTimerEl.style.color = "#1e293b";
   }
 }
+
+document.getElementById("prevQBtn").addEventListener("click", function () {
+  const prev = (currentQIdx - 1 + examQuestions.length) % examQuestions.length;
+  loadQuestion(prev);
+});
