@@ -63,3 +63,11 @@ addQuestionForm.addEventListener("submit", async function (e) {
   teacherMsg.innerText = "Question added successfully!";
   loadTeacherDashboard();
 });
+
+document.getElementById("resetBankBtn").addEventListener("click", function () {
+  if (confirm("Restore default physics question bank?")) {
+    localStorage.setItem(LOCAL_QS_KEY, JSON.stringify(DEFAULT_PHYSICS_QUESTIONS));
+    teacherMsg.innerText = "Default questions restored.";
+    loadTeacherDashboard();
+  }
+});
