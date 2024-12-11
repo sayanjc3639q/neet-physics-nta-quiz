@@ -96,3 +96,13 @@ async function fetchSubmissions() {
   }
   return JSON.parse(localStorage.getItem(LOCAL_SUBS_KEY) || "[]");
 }
+
+async function addStudentToDb(studentObj) {
+  if (rtdb) {
+    await rtdb.ref("users/" + studentObj.id).set(studentObj);
+    return;
+  }
+  const users = JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "{}");
+  users[studentObj.id] = studentObj;
+  localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+}
