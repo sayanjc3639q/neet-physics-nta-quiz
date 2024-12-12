@@ -71,3 +71,16 @@ document.getElementById("resetBankBtn").addEventListener("click", function () {
     loadTeacherDashboard();
   }
 });
+
+document.getElementById("addStudentForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const sObj = {
+    id: document.getElementById("stuId").value.trim(),
+    name: document.getElementById("stuName").value.trim(),
+    pass: document.getElementById("stuPass").value,
+    role: "student"
+  };
+  await addStudentToDb(sObj);
+  document.getElementById("addStudentForm").reset();
+  teacherMsg.innerText = "Student login created: " + sObj.id;
+});
