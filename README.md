@@ -10,3 +10,6 @@ An intermediate NEET Physics practice quiz web application with an **NTA CBT–s
   - `Save & Next`, `Save & Mark for Review`, `Clear Response`, `Mark for Review & Next`, and `Previous`
 - **Teacher (Sir) Dashboard:** Add/delete Physics questions, create student ID/password logins, and view submitted student scores
 - **Scorecard & Review:** Detailed per-question answer key and formula explanations
+
+## Firebase Setup
+Update `js/firebase-config.js` with your Firebase Realtime Database credentials (`apiKey`, `authDomain`, `databaseURL`, `projectId`). If left as placeholders, the app runs seamlessly in local demo mode.
