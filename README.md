@@ -13,3 +13,6 @@ An intermediate NEET Physics practice quiz web application with an **NTA CBT–s
 
 ## Firebase Setup
 Update `js/firebase-config.js` with your Firebase Realtime Database credentials (`apiKey`, `authDomain`, `databaseURL`, `projectId`). If left as placeholders, the app runs seamlessly in local demo mode.
+
+## Deployment
+Configured for static hosting via `netlify.toml` and `.nojekyll` (GitHub Pages).
