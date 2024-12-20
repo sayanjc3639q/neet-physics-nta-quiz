@@ -226,3 +226,12 @@ document.getElementById("prevQBtn").addEventListener("click", function () {
   const prev = (currentQIdx - 1 + examQuestions.length) % examQuestions.length;
   loadQuestion(prev);
 });
+
+document.addEventListener("keydown", function (e) {
+  if (document.getElementById("examScreen").classList.contains("hidden")) return;
+  if (e.key === "ArrowRight") goNextQuestion();
+  if (e.key === "ArrowLeft") {
+    const prev = (currentQIdx - 1 + examQuestions.length) % examQuestions.length;
+    loadQuestion(prev);
+  }
+});
