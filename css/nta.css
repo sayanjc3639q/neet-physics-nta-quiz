@@ -337,3 +337,9 @@
     margin-left: 0;
   }
 }
+
+.pal-btn:focus,
+.btn:focus {
+  outline: 2px solid var(--nta-header);
+  outline-offset: 1px;
+}
