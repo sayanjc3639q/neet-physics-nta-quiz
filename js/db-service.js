@@ -1,4 +1,6 @@
 const LOCAL_USERS_KEY = "neet_phy_users";
+const LOCAL_SETS_KEY = "neet_phy_sets";
+const LOCAL_LIVE_KEY = "neet_phy_live_set";
 const LOCAL_QS_KEY = "neet_phy_questions";
 const LOCAL_SUBS_KEY = "neet_phy_submissions";
 
@@ -8,12 +10,23 @@ const DEFAULT_USERS = {
   sir: { id: "sir", pass: "physics123", role: "teacher", name: "Physics Sir" }
 };
 
+function assignDefaultSets(qs) {
+  return qs.map(function (q, idx) {
+    if (q.setId) return q;
+    const setId = idx < 9 ? "set1" : idx < 18 ? "set2" : "set3";
+    return Object.assign({ setId: setId }, q);
+  });
+}
+
 function ensureLocalSeed() {
   if (!localStorage.getItem(LOCAL_USERS_KEY)) {
     localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(DEFAULT_USERS));
   }
+  if (!localStorage.getItem(LOCAL_SETS_KEY)) {
+    localStorage.setItem(LOCAL_SETS_KEY, JSON.stringify(DEFAULT_PRACTICE_SETS));
+  }
   if (!localStorage.getItem(LOCAL_QS_KEY)) {
-    localStorage.setItem(LOCAL_QS_KEY, JSON.stringify(DEFAULT_PHYSICS_QUESTIONS));
+    localStorage.setItem(LOCAL_QS_KEY, JSON.stringify(assignDefaultSets(DEFAULT_PHYSICS_QUESTIONS)));
   }
   if (!localStorage.getItem(LOCAL_SUBS_KEY)) {
     localStorage.setItem(LOCAL_SUBS_KEY, "[]");
@@ -40,6 +53,49 @@ async function verifyUserLogin(userId, password) {
   return null;
 }
 
+async function fetchPracticeSets() {
+  if (rtdb) {
+    const snap = await rtdb.ref("practiceSets").once("value");
+    const val = snap.val();
+    if (val) {
+      return Object.keys(val).map(function (k) {
+        return Object.assign({ id: k }, val[k]);
+      });
+    }
+    return DEFAULT_PRACTICE_SETS.slice();
+  }
+  return JSON.parse(localStorage.getItem(LOCAL_SETS_KEY) || "[]");
+}
+
+async function createPracticeSet(setObj) {
+  if (rtdb) {
+    const ref = rtdb.ref("practiceSets").push();
+    await ref.set(setObj);
+    return ref.key;
+  }
+  const list = JSON.parse(localStorage.getItem(LOCAL_SETS_KEY) || "[]");
+  const id = "set_" + Date.now();
+  list.push(Object.assign({ id: id }, setObj));
+  localStorage.setItem(LOCAL_SETS_KEY, JSON.stringify(list));
+  return id;
+}
+
+async function getLiveSetId() {
+  if (rtdb) {
+    const snap = await rtdb.ref("liveSetId").once("value");
+    return snap.val() || "";
+  }
+  return localStorage.getItem(LOCAL_LIVE_KEY) || "";
+}
+
+async function setLiveSetId(setId) {
+  if (rtdb) {
+    await rtdb.ref("liveSetId").set(setId || "");
+    return;
+  }
+  localStorage.setItem(LOCAL_LIVE_KEY, setId || "");
+}
+
 async function fetchQuestions() {
   if (rtdb) {
     const snap = await rtdb.ref("questions").once("value");
@@ -49,9 +105,15 @@ async function fetchQuestions() {
         return Object.assign({ id: k }, val[k]);
       });
     }
-    return DEFAULT_PHYSICS_QUESTIONS.slice();
+    return assignDefaultSets(DEFAULT_PHYSICS_QUESTIONS);
   }
-  return JSON.parse(localStorage.getItem(LOCAL_QS_KEY) || "[]");
+  return assignDefaultSets(JSON.parse(localStorage.getItem(LOCAL_QS_KEY) || "[]"));
+}
+
+async function fetchQuestionsBySet(setId) {
+  const all = await fetchQuestions();
+  const filtered = all.filter(function (q) { return q.setId === setId; });
+  return filtered.length > 0 ? filtered : all.slice(0, 10);
 }
 
 async function addQuestionToDb(qObj) {

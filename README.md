@@ -1,18 +1,12 @@
 # NEET Physics CBT — NTA Practice Portal
 
-An intermediate NEET Physics practice quiz web application with an **NTA CBT–style interface**, teacher question/student management, and **Firebase Realtime Database** BaaS support (with automatic `localStorage` fallback).
+An intermediate NEET Physics practice quiz web application with a **tactile 3D NTA CBT–style interface**, **Practice Sets**, a **Live Exam** toggle controlled by Sir, and **Firebase Realtime Database** BaaS support (with automatic `localStorage` fallback).
 
 ## Features
-- **Simple Firebase BaaS ID/Password Login:** Matches user ID & password directly against `users/` in Firebase Realtime Database (or demo `localStorage` users: `student1 / neet2024`, `sir / physics123`)
-- **NTA CBT Exam UI:**
-  - Physics MCQs with `+4 / -1` NEET marking scheme and countdown timer
-  - Color-coded Question Palette (`Answered`, `Not Answered`, `Not Visited`, `Marked for Review`, `Answered & Marked`)
-  - `Save & Next`, `Save & Mark for Review`, `Clear Response`, `Mark for Review & Next`, and `Previous`
-- **Teacher (Sir) Dashboard:** Add/delete Physics questions, create student ID/password logins, and view submitted student scores
-- **Scorecard & Review:** Detailed per-question answer key and formula explanations
-
-## Firebase Setup
-Update `js/firebase-config.js` with your Firebase Realtime Database credentials (`apiKey`, `authDomain`, `databaseURL`, `projectId`). If left as placeholders, the app runs seamlessly in local demo mode.
+- **Firebase BaaS + Env Credentials:** Place Firebase credentials in `.env.example` / `js/env.js` (`window.__ENV__`). Uses Firebase Realtime Database (`users/`, `practiceSets/`, `questions/`, `liveSetId`, `submissions/`) or falls back to `localStorage` demo mode (`student1 / neet2024`, `sir / physics123`).
+- **Practice Sets & Live Exam:** Students can attempt any Practice Set or join the **LIVE EXAM** banner activated by Sir during exam time.
+- **Tactile Fake-3D NTA UI & Icons:** Extruded 3D cards, pressable bevel buttons, inline SVG icons, `+4 / -1` marking, countdown timer, and color-coded Question Palette.
+- **Teacher (Sir) Dashboard:** Create practice sets, toggle **Make Live / Stop Live**, add/delete questions per set, create student ID/password logins, and review student submissions.
 
 ## Deployment
 Configured for static hosting via `netlify.toml` and `.nojekyll` (GitHub Pages).

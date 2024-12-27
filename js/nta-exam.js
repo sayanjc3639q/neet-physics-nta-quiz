@@ -2,8 +2,9 @@ let examQuestions = [];
 let examState = [];
 let currentQIdx = 0;
 let examTimerId = null;
-let examSecondsLeft = 45 * 60;
+let examSecondsLeft = 20 * 60;
 let currentStudent = null;
+let currentSetObj = null;
 
 const qNumberLabel = document.getElementById("qNumberLabel");
 const qTopicLabel = document.getElementById("qTopicLabel");
@@ -11,15 +12,24 @@ const qText = document.getElementById("qText");
 const qOptions = document.getElementById("qOptions");
 const paletteGrid = document.getElementById("paletteGrid");
 const examTimerEl = document.getElementById("examTimer");
+const activeSetName = document.getElementById("activeSetName");
 
-async function startNtaExam(user) {
+async function startNtaExam(user, setObj) {
   currentStudent = user;
-  examQuestions = await fetchQuestions();
+  currentSetObj = setObj || { id: "set1", title: "Practice Set", durationMins: 20 };
+  activeSetName.innerText = currentSetObj.title;
+
+  examQuestions = await fetchQuestionsBySet(currentSetObj.id);
   examState = examQuestions.map(function () {
     return { selected: null, status: "not-visited" };
   });
   currentQIdx = 0;
-  examSecondsLeft = Math.max(examQuestions.length * 60, 600);
+  examSecondsLeft = (currentSetObj.durationMins || 20) * 60;
+
+  document.getElementById("setsScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+
   startExamTimer();
   loadQuestion(0);
 }
@@ -41,7 +51,7 @@ function updateTimerText() {
   const m = Math.floor(examSecondsLeft / 60);
   const s = examSecondsLeft % 60;
   examTimerEl.innerText = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
-  if (typeof checkTimerWarning === 'function') checkTimerWarning();
+  examTimerEl.style.color = examSecondsLeft <= 300 ? "#dc2626" : "#1e293b";
 }
 
 function loadQuestion(idx) {
@@ -95,6 +105,17 @@ function renderPalette() {
   updatePaletteCounts();
 }
 
+function updatePaletteCounts() {
+  const el = document.getElementById("paletteCounts");
+  if (!el) return;
+  let ans = 0, rev = 0;
+  examState.forEach(function (s) {
+    if (s.status === "answered" || s.status === "ans-review") ans++;
+    if (s.status === "review" || s.status === "ans-review") rev++;
+  });
+  el.innerText = "Answered: " + ans + " | Review: " + rev + " | Left: " + (examState.length - ans);
+}
+
 function getSelectedOption() {
   const checked = qOptions.querySelector('input[name="ntaOption"]:checked');
   return checked ? parseInt(checked.value, 10) : null;
@@ -104,6 +125,11 @@ function goNextQuestion() {
   const next = (currentQIdx + 1) % examQuestions.length;
   loadQuestion(next);
 }
+
+document.getElementById("prevQBtn").addEventListener("click", function () {
+  const prev = (currentQIdx - 1 + examQuestions.length) % examQuestions.length;
+  loadQuestion(prev);
+});
 
 document.getElementById("saveNextBtn").addEventListener("click", function () {
   const sel = getSelectedOption();
@@ -153,6 +179,7 @@ async function submitExam() {
   await saveSubmission({
     studentId: currentStudent ? currentStudent.id : "guest",
     studentName: currentStudent ? currentStudent.name : "Guest",
+    setTitle: currentSetObj ? currentSetObj.title : "Physics Set",
     score: totalScore,
     maxScore: maxScore,
     correct: correct,
@@ -197,34 +224,18 @@ function renderResultsScreen(score, maxScore, correct, wrong, unattempted) {
 }
 
 document.getElementById("retryExamBtn").addEventListener("click", function () {
-  document.getElementById("resultScreen").classList.add("hidden");
-  document.getElementById("examScreen").classList.remove("hidden");
-  startNtaExam(currentStudent);
+  startNtaExam(currentStudent, currentSetObj);
 });
 
-function updatePaletteCounts() {
-  const el = document.getElementById("paletteCounts");
-  if (!el) return;
-  let ans = 0, rev = 0, notAns = 0;
-  examState.forEach(function (s) {
-    if (s.status === "answered" || s.status === "ans-review") ans++;
-    if (s.status === "review" || s.status === "ans-review") rev++;
-    if (s.status === "not-answered") notAns++;
-  });
-  el.innerText = "Answered: " + ans + " | Review: " + rev + " | Left: " + (examState.length - ans);
-}
+document.getElementById("backToSetsBtn").addEventListener("click", function () {
+  clearInterval(examTimerId);
+  document.getElementById("examScreen").classList.add("hidden");
+  loadStudentSets(currentStudent);
+});
 
-function checkTimerWarning() {
-  if (examSecondsLeft <= 300) {
-    examTimerEl.style.color = "#dc2626";
-  } else {
-    examTimerEl.style.color = "#1e293b";
-  }
-}
-
-document.getElementById("prevQBtn").addEventListener("click", function () {
-  const prev = (currentQIdx - 1 + examQuestions.length) % examQuestions.length;
-  loadQuestion(prev);
+document.getElementById("resultSetsBtn").addEventListener("click", function () {
+  document.getElementById("resultScreen").classList.add("hidden");
+  loadStudentSets(currentStudent);
 });
 
 document.addEventListener("keydown", function (e) {

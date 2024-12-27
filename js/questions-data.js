@@ -1,3 +1,9 @@
+const DEFAULT_PRACTICE_SETS = [
+  { id: "set1", title: "Practice Set 1: Mechanics & Gravitation", durationMins: 20, topic: "Mechanics" },
+  { id: "set2", title: "Practice Set 2: Electricity & Magnetism", durationMins: 20, topic: "Electrodynamics" },
+  { id: "set3", title: "Practice Set 3: Optics, Waves & Modern Physics", durationMins: 25, topic: "Optics & Modern" }
+];
+
 const DEFAULT_PHYSICS_QUESTIONS = [
   {
     id: "q1",
