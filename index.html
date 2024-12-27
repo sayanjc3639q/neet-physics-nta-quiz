@@ -10,10 +10,14 @@
 <body>
   <header class="nta-topbar">
     <div class="nta-brand">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"/>
+      </svg>
       <strong>NEET Physics CBT</strong>
       <span>NTA Practice Interface</span>
     </div>
     <div class="nta-user-info">
+      <span id="dbModeBadge" class="db-pill">Local Demo</span>
       <span id="userBadge">Not Logged In</span>
       <button id="logoutBtn" class="btn small hidden">Logout</button>
     </div>
@@ -21,15 +25,22 @@
 
   <!-- LOGIN SCREEN -->
   <section id="loginScreen" class="auth-wrap">
-    <div class="auth-card">
-      <h1>Candidate / Teacher Login</h1>
-      <p class="muted">Login using ID and Password stored in Firebase (or demo mode).</p>
-      <form id="loginForm" class="auth-form">
+    <div class="auth-card card-3d">
+      <div class="card-icon-head">
+        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2">
+          <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+        <div>
+          <h1>Candidate / Teacher Login</h1>
+          <p class="muted" style="margin:0;">ID &amp; Password matched via Firebase BaaS</p>
+        </div>
+      </div>
+      <form id="loginForm" class="auth-form" style="margin-top:16px;">
         <label>User ID</label>
         <input type="text" id="loginId" aria-label="User ID" placeholder="e.g. student1 or sir" required>
         <label>Password</label>
         <input type="password" id="loginPass" placeholder="Enter password" required>
-        <button type="submit" class="btn primary">Login</button>
+        <button type="submit" class="btn primary">Login to Portal</button>
       </form>
       <p id="loginError" class="error-text"></p>
       <div class="demo-creds">
@@ -40,11 +51,44 @@
     </div>
   </section>
 
+  <!-- STUDENT PRACTICE SETS HUB -->
+  <section id="setsScreen" class="sets-wrap hidden">
+    <div id="liveBanner" class="live-banner card-3d hidden">
+      <div class="live-left">
+        <span class="live-dot"></span>
+        <div>
+          <div class="live-tag">LIVE EXAM BY SIR</div>
+          <h2 id="liveSetTitle">Live Practice Test</h2>
+          <p id="liveSetMeta" class="muted" style="margin:0;color:#ffe4e6;"></p>
+        </div>
+      </div>
+      <button id="joinLiveBtn" class="btn white-3d">Attempt Live Set &rarr;</button>
+    </div>
+
+    <div class="sets-header">
+      <h2>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/>
+        </svg>
+        Available Practice Sets
+      </h2>
+    </div>
+    <div id="practiceSetsGrid" class="sets-grid"></div>
+  </section>
+
   <!-- NTA EXAM SCREEN -->
   <section id="examScreen" class="exam-wrap hidden">
     <div class="exam-subbar">
-      <div>Subject: <strong>Physics (NEET UG)</strong> | Marking: <strong>+4 / -1</strong></div>
-      <div class="timer-box">Time Left: <strong id="examTimer">45:00</strong></div>
+      <div>
+        <button id="backToSetsBtn" class="btn small" style="margin-right:8px;">&larr; Sets</button>
+        <strong id="activeSetName">Physics (NEET UG)</strong> | Marking: <strong>+4 / -1</strong>
+      </div>
+      <div class="timer-box">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+        </svg>
+        Time Left: <strong id="examTimer">20:00</strong>
+      </div>
     </div>
 
     <div class="nta-grid">
@@ -82,13 +126,14 @@
 
   <!-- RESULT SCREEN -->
   <section id="resultScreen" class="result-wrap hidden">
-    <div class="result-card">
+    <div class="result-card card-3d">
       <h2>NEET Physics Scorecard</h2>
       <div id="scoreSummary" class="score-summary"></div>
       <div class="result-actions">
         <button id="retryExamBtn" class="btn primary">Retake Test</button>
+        <button id="resultSetsBtn" class="btn outline" style="margin-left:8px;">All Practice Sets</button>
       </div>
-      <h3>Detailed Answer Review</h3>
+      <h3 style="margin-top:20px;">Detailed Answer Review</h3>
       <div id="reviewList" class="review-list"></div>
     </div>
   </section>
@@ -96,9 +141,21 @@
   <!-- TEACHER (SIR) DASHBOARD -->
   <section id="teacherScreen" class="teacher-wrap hidden">
     <div class="teacher-grid">
-      <div class="panel-card">
+      <div class="panel-card card-3d">
+        <h2>Manage Practice Sets &amp; Live Exam</h2>
+        <form id="createSetForm" class="auth-form" style="margin-bottom:14px;">
+          <input type="text" id="newSetTitle" placeholder="Set Title (e.g. Set 4: Mock Test)" required>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="newSetTopic" placeholder="Topic" required style="flex:1;">
+            <input type="number" id="newSetDuration" placeholder="Mins" value="20" min="5" max="180" required style="width:90px;">
+          </div>
+          <button type="submit" class="btn primary">Create Practice Set</button>
+        </form>
+        <div id="teacherSetsList" class="bank-list" style="margin-bottom:20px;"></div>
+
         <h2>Add New Physics Question</h2>
         <form id="addQuestionForm" class="auth-form">
+          <select id="newSetSelect"></select>
           <input type="text" id="newTopic" placeholder="Chapter / Topic (e.g. Electrostatics)" required>
           <textarea id="newQText" rows="3" placeholder="Enter question statement..." required></textarea>
           <input type="text" id="optA" placeholder="Option A" required>
@@ -112,14 +169,18 @@
             <option value="3">Correct: Option D</option>
           </select>
           <input type="text" id="newExplanation" placeholder="Short solution / formula hint" required>
-          <button type="submit" class="btn primary">Save Question</button>
+          <button type="submit" class="btn green">Save Question</button>
         </form>
         <p id="teacherMsg" class="success-text"></p>
       </div>
 
-      <div class="panel-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;"><h2>Question Bank (<span id="bankCount">0</span>)</h2><button id="resetBankBtn" class="btn outline">Reset Default Qs</button></div>
+      <div class="panel-card card-3d">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2>Question Bank (<span id="bankCount">0</span>)</h2>
+          <button id="resetBankBtn" class="btn outline">Reset Default Qs</button>
+        </div>
         <div id="teacherBankList" class="bank-list"></div>
+
         <h2 style="margin-top:22px;">Add Student Login</h2>
         <form id="addStudentForm" class="auth-form" style="margin-bottom:14px;">
           <input type="text" id="stuId" placeholder="Student ID (e.g. student3)" required>
@@ -127,16 +188,18 @@
           <input type="text" id="stuPass" placeholder="Password" required>
           <button type="submit" class="btn primary">Create Student Login</button>
         </form>
+
         <h2 style="margin-top:22px;">Student Submissions</h2>
         <div id="submissionsList" class="bank-list"></div>
       </div>
     </div>
   </section>
 
-  <!-- Firebase Compat SDKs (optional live BaaS) -->
+  <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 
+  <script src="js/env.js"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/questions-data.js"></script>
   <script src="js/db-service.js"></script>
